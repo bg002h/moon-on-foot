@@ -119,7 +119,8 @@ h1{position:absolute;left:calc(20px + var(--l));top:calc(14px + var(--t));margin
 #sheet2 h2{margin:0;font:600 26px/1.1 "Barlow Condensed",-apple-system,sans-serif}#sheet2 header span{color:var(--dim);font-size:15px}
 #sheet2 header button{background:#3a3734;flex:none}
 #rows{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin:0;padding:0 calc(12px + var(--r)) calc(18px + var(--b)) calc(8px + var(--l));list-style:none}
-#rows li{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;border-top:1px solid #34312e}
+#rows li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:start;border-top:1px solid #34312e}
+#rows .tp{align-self:center;margin-left:4px;padding:8px 12px;border-radius:999px;background:#3a3734;font-weight:600;font-size:15px}
 #rows button{background:none;border-radius:8px;padding:0}
 #rows .ck{width:48px;height:52px;display:grid;place-items:center}#rows .ck i{width:26px;height:26px;border-radius:7px;border:2px solid #8f8a82;display:block;position:relative}
 #rows .ck[aria-checked=true] i{background:var(--ink);border-color:var(--ink)}#rows .ck[aria-checked=true] i::after{content:"";position:absolute;left:7px;top:2px;width:6px;height:12px;border:solid #1a1918;border-width:0 3px 3px 0;transform:rotate(42deg)}
