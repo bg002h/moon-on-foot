@@ -28,7 +28,6 @@ GitHub Pages serves `main` from the root folder, so every push to `main` goes li
 | `style.css` | Base styles |
 | `app.js` | The whole app: terrain, walking, rover, lander, launch, flight home, radio |
 | `data/` | Terrain tiles, maps, 3D models, textures and radio clips (62 MB) |
-| `build.py` | Folds the page, styles and script into a single `dist/index.html` |
 | `tests/` | Playwright scripts that drive the app in a phone-sized Chrome |
 | `tools/` | Scripts that made the files in `data/` |
 
@@ -45,7 +44,7 @@ python3 -m http.server 8123 &
 PYTHONPATH=tests python3 tests/t200.py
 ```
 
-They expect Chrome at `/usr/bin/google-chrome`; change that in `tests/t6.py`. They use `window.moonDebug`, which `build.py` strips out of the single-page version.
+They expect Chrome at `/usr/bin/google-chrome`; change that in `tests/t6.py`. They use `window.moonDebug`, a debug hook in `app.js`.
 
 ## Tools
 
@@ -68,7 +67,3 @@ See [CREDITS.md](CREDITS.md).
 ## License
 
 Public domain, and also available under every license that exists now or in the future: pick whichever you like, or none. See [LICENSE](LICENSE). GitHub labels this "Other" because it is not one standard license.
-
-## The live copy
-
-The live site above is the public copy, and it updates on every push to `main`. An earlier copy was published as a Claude artifact. That one is updated by hand from `python3 build.py`, so pushes here do not change it.
