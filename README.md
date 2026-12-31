@@ -65,11 +65,7 @@ See [CREDITS.md](CREDITS.md).
 
 ## License
 
-This project is dedicated to the public domain under [CC0 1.0](LICENSE). Use it for anything, with no permission or credit needed.
-
-If you need it under a license instead, pick any one you like, existing now or in the future, and use it under that.
-
-The NASA files in `data/` and on the `nasa-originals` branch were already public domain, and no license here applies to them. NASA does not endorse this project, and nothing here grants any right to NASA's name or logos.
+Public domain, and also available under every license that exists now or in the future: pick whichever you like, or none. See [LICENSE](LICENSE). GitHub labels this "Other" because it is not one standard license.
 
 ## The live copy
 
