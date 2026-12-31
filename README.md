@@ -61,7 +61,15 @@ The rest are kept for reference and will not run as they are. They have fixed pa
 
 ## Credits
 
-See [CREDITS.md](CREDITS.md). No license has been chosen for this repository yet.
+See [CREDITS.md](CREDITS.md).
+
+## License
+
+This project is dedicated to the public domain under [CC0 1.0](LICENSE). Use it for anything, with no permission or credit needed.
+
+If you need it under a license instead, pick any one you like, existing now or in the future, and use it under that.
+
+The NASA files in `data/` and on the `nasa-originals` branch were already public domain, and no license here applies to them. NASA does not endorse this project, and nothing here grants any right to NASA's name or logos.
 
 ## The live copy
 
