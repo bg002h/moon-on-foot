@@ -66,4 +66,4 @@ See [CREDITS.md](CREDITS.md).
 
 ## License
 
-Public domain, and also available under every license that exists now or in the future: pick whichever you like, or none. See [LICENSE](LICENSE). GitHub labels this "Other" because it is not one standard license.
+Public domain, and also available under every license that exists now or in the future: pick whichever you like, or none. See [LICENSE](LICENSE). A few parts are not ours to license, including the command module cabin, which is GPL-2.0-or-later: see [NOTICE](NOTICE). GitHub labels this "Other" because it is not one standard license.

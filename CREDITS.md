@@ -9,7 +9,7 @@
 | Stars (`data/stars.json`) | Hipparcos catalogue, by way of [d3-celestial](https://github.com/ofrohn/d3-celestial) |
 | 3D engine | [three.js](https://github.com/mrdoob/three.js) 0.170.0, MIT, loaded from jsDelivr |
 | Fonts | Barlow and Barlow Condensed, loaded from Google Fonts |
-| Lander, rover, rocket and cabin models | Made for this project with Blender and code |
+| Lander, rover, rocket and cabin models | Made for this project with Blender and code. The command module cabin's switch positions are copied from [NASSP](https://github.com/orbiternassp/NASSP) (GPL-2.0-or-later), and NASSP's cabin mesh was used as a visual and measuring reference: see [NOTICE](NOTICE). |
 
 ## Radio clips
 

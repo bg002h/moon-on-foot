@@ -1,0 +1,25 @@
+Not ours to license
+
+The LICENSE file covers this project's own work only. These parts are not
+ours to license and keep their own terms.
+
+1. Command module cabin: switch positions from NASSP (GPL-2.0-or-later)
+   Files: data/cm_mesh.json, data/cm_af.png and data/cm_*.jpg (14 files)
+   The positions of the cabin's switches, knobs and breakers, and the panel
+   labels placed with them, come from tools/cm/pos.json. Those coordinates
+   were copied from Project Apollo - NASSP, file
+   Orbitersdk/samples/ProjectApollo/src_csm/saturnvc.cpp
+   (https://github.com/orbiternassp/NASSP), Copyright 2004-2005
+   Jean-Luc Rocca-Serra, Mark Grant and the NASSP contributors.
+   These files and tools/cm/pos.json are available under the GNU General
+   Public License, version 2 or (at your option) any later version. See
+   LICENSES/GPL-2.0.txt. Their source is tools/cm/.
+
+2. NASA material (public domain)
+   The Moon heights, Moon map, Earth map and radio recordings in data/ and on
+   the nasa-originals branch come from NASA and are in the public domain. See
+   CREDITS.md and SOURCES.md. NASA does not endorse this project.
+
+3. Loaded from elsewhere, not included here
+   three.js 0.170.0 (MIT), from jsDelivr. Barlow fonts (SIL Open Font
+   License), from Google Fonts.
