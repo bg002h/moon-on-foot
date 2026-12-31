@@ -14,9 +14,11 @@ Then open <http://localhost:8000>. Opening `index.html` straight from disk will 
 
 three.js 0.170.0 comes from jsDelivr and the fonts from Google Fonts, so it needs a connection.
 
-## Put it online with GitHub Pages
+## Live site
 
-In the repository, go to Settings, then Pages, and deploy from the `main` branch, root folder. On a free GitHub plan the repository has to be public for this.
+<https://bg002h.github.io/moon-on-foot/>
+
+GitHub Pages serves `main` from the root folder, so every push to `main` goes live within a minute or two. There is no build step; `.nojekyll` stops Pages from processing the files.
 
 ## What is where
 
@@ -69,4 +71,4 @@ Public domain, and also available under every license that exists now or in the 
 
 ## The live copy
 
-The public app is a Claude artifact. It is updated by hand from `python3 build.py`, so a push here does not change it.
+The live site above is the public copy, and it updates on every push to `main`. An earlier copy was published as a Claude artifact. That one is updated by hand from `python3 build.py`, so pushes here do not change it.
