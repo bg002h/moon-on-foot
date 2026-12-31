@@ -1,0 +1,16 @@
+import asyncio
+from t6 import *
+S="(()=>{const m=moonDebug,C=m.CB,G=m.GO,R=m.RD;return [G.ph,G.view,'T'+G.T.toFixed(2),'f='+C.f,'latch='+C.latch,'hold='+C.hold,'voice '+(R.cur?((R.h||performance.now())-R.cur.t0)/1000-10:0).toFixed(1),'src '+!!R.src,document.querySelector('#hold').textContent,document.querySelector('#sub').innerText.replace(/\\n/g,'/')].join(' | ')})()"
+async def main():
+    async with async_playwright() as p:
+        b,g=await boot(p,402,874);g.set_default_timeout(200000);await g.wait_for_function('document.getElementById("load").hidden');await g.evaluate("document.querySelectorAll('#chips button')[5].click()");await g.wait_for_timeout(300)
+        await g.tap('#golaunch');await g.wait_for_function("moonDebug.GO.ready&&moonDebug.CB.ok===2&&moonDebug.RD.buf['Apollo 12 ^launch']||moonDebug.GO.ready&&moonDebug.CB.ok===2&&moonDebug.GO.b!=='Apollo 12'");print(await g.evaluate("moonDebug.GO.b"),await g.inner_text('#mode'))
+        await g.tap('#mode');await g.wait_for_timeout(500);await g.tap('#act');await g.wait_for_function("moonDebug.CB.latch",timeout=120000);print(await g.evaluate(S));await g.wait_for_timeout(4000);print('4 s on ',await g.evaluate(S));await g.screenshot(path='zt0.png')
+        # touch the switch itself
+        q=await g.evaluate("(()=>{const m=moonDebug,C=m.CB,d=m.CMD()[C.f].d,D=Math.PI/180,a=d[0]*D,b=d[1]*D,v=[Math.cos(b)*Math.sin(a),Math.sin(b),-Math.cos(b)*Math.cos(a)],e=C.lk.elements,x=e[0]*v[0]+e[1]*v[1]+e[2]*v[2],y=e[3]*v[0]+e[4]*v[1]+e[5]*v[2],z=e[6]*v[0]+e[7]*v[1]+e[8]*v[2],s=innerHeight/2/C.u.uTan.value;return [innerWidth/2-x/z*s,innerHeight/2+y/z*s]})()");print('switch at',q);await g.touchscreen.tap(*q);await g.wait_for_timeout(2500);print('touched ',await g.evaluate(S))
+        await g.wait_for_function("moonDebug.CB.latch",timeout=120000);print(await g.evaluate(S));await g.tap('#hold');await g.wait_for_timeout(1500);print('resumed ',await g.evaluate(S))
+        await g.tap('#hold');await g.wait_for_timeout(2500);a=await g.evaluate(S);await g.wait_for_timeout(2500);print('paused  ',a==await g.evaluate(S),a);await g.tap('#hold');await g.wait_for_timeout(1200)
+        await g.tap('#optb');await g.wait_for_timeout(300);await g.tap('#ohld');print('menu',await g.inner_text('#onote'),await g.evaluate("moonDebug.CT.pz"));await g.screenshot(path='zt1.png');await g.tap('#optb');await g.wait_for_function("moonDebug.CB.f==='sce'",timeout=120000);await g.wait_for_timeout(1500);print('no stops',await g.evaluate(S));await g.screenshot(path='zt2.png')
+        await g.tap('#mode');await g.wait_for_timeout(1500);print('outside ',await g.evaluate(S),await g.evaluate("moonDebug.PZ.f"));await g.screenshot(path='zt3.png');await g.tap('#mode');await g.wait_for_timeout(600);await g.tap('#back');await g.wait_for_timeout(700);print('map',await g.evaluate("[moonDebug.S.on,moonDebug.HM.ph,moonDebug.CB.ok,moonDebug.PZ.f,document.querySelector('#ctl').hidden,moonDebug.held()].join()"))
+        await g.tap('#golaunch');await g.wait_for_function("moonDebug.GO.ready&&moonDebug.CB.ok===2");await g.wait_for_timeout(800);print('again',await g.evaluate("[moonDebug.GO.view,moonDebug.CB.s.prpDump,moonDebug.CB.s.edsAuto].join()"));await b.close()
+asyncio.run(main())

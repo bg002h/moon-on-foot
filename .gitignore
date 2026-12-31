@@ -1,0 +1,6 @@
+dist/
+node_modules/
+__pycache__/
+*.png.tmp
+/tests/z*.png
+.DS_Store

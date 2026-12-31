@@ -1,0 +1,20 @@
+import asyncio
+from t6 import *
+async def main():
+    async with async_playwright() as p:
+        b,g=await boot(p,874,402);g.set_default_timeout(120000);g.on('pageerror',lambda e:print('PAGEERR',str(e)[:300]))
+        ready=lambda:g.wait_for_function('moonDebug.S.drive&&document.getElementById("load").hidden',timeout=60000)
+        await g.evaluate("moonDebug.S.gov=true;go(3,{rover:true}).then(()=>0)");await ready();await g.evaluate("moonDebug.rov().v=4;1")
+        await g.click('#homeb');await g.click('#hhou');await g.wait_for_timeout(500);print('started',await g.evaluate("[moonDebug.HM.ph,document.querySelector('#act').hidden,document.querySelector('#stick').style.visibility].join()"))
+        # how long each stage lasts on screen, nothing tapped, then with Skip ahead
+        T="""(fast=>{const m=moonDebug,h=m.HM,D=1/60,o={};m.S.on=false;h.quiet=1;let n=0;while(n<60*900&&h.ph!=='earth'){const k=h.ph;h.fast=fast;if(h.on)m.homeTick(D);else{for(let j=fast&&['stop','count','up','tei'].includes(k)?10:1;j>0&&h.ph===k;j--)m.move(D);if(h.ph==='away'&&m.rov().y>15e5)m.homeSpace()}o[k]=(o[k]||0)+D;n++}h.quiet=0;m.homeTick(D);m.S.on=true;let s=0;for(const k in o){s+=o[k];o[k]=Math.round(o[k])}return JSON.stringify(o)+' total '+(s/60).toFixed(1)+' min, landed '+(h.e.x/1000).toFixed(1)+' of '+(h.plan.air.range/1000).toFixed(1)+' km, '+h.e.gx.toFixed(1)+' g'})"""
+        print('normal',await g.evaluate(T+"(false)"));await g.wait_for_timeout(800);await g.screenshot(path='w1.png')
+        c=await g.context.new_cdp_session(g);TT=lambda t,*q:c.send('Input.dispatchTouchEvent',{'type':t,'touchPoints':[{'x':x,'y':y,'id':i} for i,(x,y) in enumerate(q)]})
+        await TT('touchStart',(110,310));await TT('touchMove',(110,260));await g.wait_for_timeout(2500);await TT('touchEnd');print('drove',await g.evaluate("[moonDebug.HM.car.v.toFixed(1),moonDebug.HM.car.odo.toFixed(1)].join()"))
+        print(await g.evaluate("""(()=>{const m=moonDebug,h=m.HM,D=1/60;m.S.on=false;h.quiet=1;const c=h.car,v=m.rov();v.held=true;let mx=0;for(let i=0;i<60*12;i++){m.homeTick(D);mx=Math.max(mx,c.v)}v.held=false;v.burn=0;const o=['booster top '+(mx*3.6).toFixed(0)+' km/h'];c.h=100/57.3;c.v=60;m.stick.y=-1;let n=0;while(n<60*900&&!(h.say&&/Water/.test(h.say[0]))){m.homeTick(D);n++;if(n%600===0)c.h=100/57.3}m.stick.y=0;o.push('water after '+(c.odo/1000).toFixed(1)+' km at '+c.e.toFixed(0)+','+c.n.toFixed(0));h.quiet=0;m.homeTick(D);m.S.on=true;return o.join(' | ')})()"""));await g.wait_for_timeout(700);await g.screenshot(path='w2.png')
+        await g.click('#mode');await g.wait_for_timeout(600);await g.screenshot(path='w3.png');await g.click('#homeb');await g.wait_for_timeout(600);print('back at map',await g.evaluate("[moonDebug.S.on,moonDebug.HM.ph,document.querySelector('#map').hidden,document.querySelector('#goback').hidden].join()"))
+        await g.evaluate("moonDebug.S.gov=false;go(1,{rover:true}).then(()=>0)");await ready();await g.wait_for_timeout(500);print('moon again',await g.evaluate("[moonDebug.S.drive,document.querySelector('#homeb').textContent,document.querySelector('#homeb').hidden,document.querySelector('#nav').style.visibility,document.querySelector('#act').textContent,moonDebug.rov().far].join()"))
+        await g.evaluate("moonDebug.homeGo('cap');1");print('skipping',await g.evaluate(T+"(true)"));await g.wait_for_timeout(500);print('landed',await g.evaluate("document.querySelector('#wname').textContent"))
+        # leave half way
+        await g.click('#homeb');await g.wait_for_timeout(300);await g.evaluate("go(1,{rover:true}).then(()=>0)");await ready();await g.evaluate("moonDebug.homeGo('cap');(()=>{const m=moonDebug;m.S.on=false;for(let i=0;i<60*40;i++)m.move(1/60);m.S.on=true})()");await g.click('#back');await g.wait_for_timeout(400);print('left mid-launch',await g.evaluate("[moonDebug.S.on,moonDebug.HM.ph,document.querySelector('#goback').hidden].join()"));await g.click('#goback');await g.wait_for_timeout(900);print('returned',await g.evaluate("[moonDebug.S.on,moonDebug.S.drive,document.querySelector('#act').textContent].join()"));await b.close()
+asyncio.run(main())

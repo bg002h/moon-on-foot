@@ -1,0 +1,12 @@
+[{"id":"a17","name":"Taurus–Littrow Valley","sub":"Apollo 17, 1972","lat":20.191,"lon":30.772,"lm":1},
+{"id":"a15","name":"Hadley Rille","sub":"Apollo 15, 1971","lat":26.132,"lon":3.634,"lm":1},
+{"id":"a11","name":"Tranquility Base","sub":"Apollo 11, 1969","lat":0.674,"lon":23.473,"lm":1},
+{"id":"a16","name":"Descartes Highlands","sub":"Apollo 16, 1972","lat":-8.973,"lon":15.501,"lm":1},
+{"id":"a14","name":"Fra Mauro","sub":"Apollo 14, 1971","lat":-3.645,"lon":-17.471,"lm":1},
+{"id":"a12","name":"Ocean of Storms","sub":"Apollo 12, 1969","lat":-3.012,"lon":-23.422,"lm":1},
+{"id":"tyc","name":"Tycho","sub":"Crater floor, by the central peak","lat":-43.05,"lon":-11.55},
+{"id":"cop","name":"Copernicus","sub":"Crater floor","lat":9.95,"lon":-20.1},
+{"id":"alp","name":"Alpine Valley","sub":"166 km cut through the Alps","lat":48.9,"lon":2.9},
+{"id":"ari","name":"Schröter’s Valley","sub":"Aristarchus plateau","lat":25.2,"lon":-49.6},
+{"id":"tsi","name":"Tsiolkovskiy","sub":"Far side","lat":-20.0,"lon":128.6},
+{"id":"ori","name":"Mare Orientale","sub":"Western limb basin","lat":-19.0,"lon":-95.0}]

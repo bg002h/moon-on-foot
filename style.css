@@ -1,0 +1,10 @@
+
+:root{color-scheme:dark;--ink:#f3f1ec;--dim:#b3afa7;--red:#e5432d;--pane:rgba(22,21,20,.78);--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#000}
+body{position:fixed;inset:0;color:var(--ink);font:500 16px/1.4 Barlow,-apple-system,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:600 16px/1 Barlow,-apple-system,sans-serif;color:var(--ink);background:var(--pane);border:0;border-radius:12px;min-height:44px;padding:0 16px;touch-action:manipulation;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
